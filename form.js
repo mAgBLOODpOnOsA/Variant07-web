@@ -1,8 +1,11 @@
 const form = document.querySelector("form");
 const result = document.querySelector("#result");
 
-const unitValue = 180; 
-const extraValue = 50;  
+const prices = {
+  "item1": 1200,
+  "item2": 150,
+  "item3": 140
+};
 
 function getResult(quantityText, price, delivery) {
   const quantity = Number(quantityText);
@@ -18,8 +21,10 @@ form.addEventListener("submit", function (event) {
 
   const quantityText = document.querySelector("#quantity").value;
   const select = document.querySelector("#item");
+  const selectedValue = select.value;
   const itemName = select.options[select.selectedIndex].text;
+  const currentPrice = prices[selectedValue] || 0;
+  const message = getResult(quantityText, currentPrice, 0);
 
-  const message = getResult(quantityText, unitValue, extraValue);
   result.textContent = itemName + ". " + message;
 });

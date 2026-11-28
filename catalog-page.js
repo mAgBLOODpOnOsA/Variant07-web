@@ -1,10 +1,11 @@
 const catalog = [
-  { 
-    name: "Какао", 
-    specs: "250 мл · 180 рублей", 
-    description: "Тёплый напиток с молочной пеной", 
-    img: "images/item1.png" 
+  {
+    name: "Космические шахматы",
+    specs: "1 шт · 1200 рублей",
+    description: "Увлекательная игра для всей семьи",
+    img: "images/item4.png"
   },
+
   { 
     name: "Ягодный чай", 
     specs: "300 мл · 150 рублей", 
