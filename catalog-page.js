@@ -3,7 +3,7 @@ const catalog = [
     name: "Космические шахматы", 
     specs: "1 шт · 1200 рублей", 
     description: "Увлекательная игра для всей семьи", 
-    img: "images/item4.png" 
+    img: "images/item1.png" 
   },
   { 
     name: "Ягодный чай", 
@@ -62,21 +62,13 @@ function renderCatalog(items) {
   }
 }
 
-function saveSearch(query) {
-  localStorage.setItem("catalog-search-v1", query);
-}
-
-function loadSearch() {
-  const saved = localStorage.getItem("catalog-search-v1");
-  return saved ? saved : "";
-}
-
 searchInput.addEventListener("input", function () {
-  saveSearch(searchInput.value);
-  const found = filterByText(catalog, searchInput.value);
+  const currentQuery = searchInput.value;
+  localStorage.setItem("catalog-search-v1", currentQuery);
+  const found = filterByText(catalog, currentQuery);
   renderCatalog(found);
 });
 
-const savedQuery = loadSearch();
+const savedQuery = localStorage.getItem("catalog-search-v1") || "";
 searchInput.value = savedQuery;
 renderCatalog(filterByText(catalog, savedQuery));
