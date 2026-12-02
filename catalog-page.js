@@ -3,7 +3,7 @@ const catalog = [
     name: "Космические шахматы", 
     specs: "1 шт · 1200 рублей", 
     description: "Увлекательная игра для всей семьи", 
-    img: "images/item4.png" 
+    img: "images/item1.png" 
   },
   { 
     name: "Ягодный чай", 
@@ -63,9 +63,8 @@ function renderCatalog(items) {
 }
 
 searchInput.addEventListener("input", function () {
-  const currentQuery = searchInput.value;
-  localStorage.setItem("catalog-search-v1", currentQuery);
-  const found = filterByText(catalog, currentQuery);
+  localStorage.setItem("catalog-search-v1", searchInput.value);
+  const found = filterByText(catalog, searchInput.value);
   renderCatalog(found);
 });
 
