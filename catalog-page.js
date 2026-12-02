@@ -3,7 +3,7 @@ const catalog = [
     name: "Космические шахматы", 
     specs: "1 шт · 1200 рублей", 
     description: "Увлекательная игра для всей семьи", 
-    img: "images/item1.png" 
+    img: "images/item4.png" 
   },
   { 
     name: "Ягодный чай", 
